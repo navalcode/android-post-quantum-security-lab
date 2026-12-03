@@ -12,6 +12,10 @@ PQLab es un laboratorio Android para medir primitivas clásicas y poscuánticas,
 - **Inspecciona el dispositivo.** Consulta servicios JCA, algoritmos de la biblioteca externa y el nivel de seguridad que declara Android Keystore para una clave P-256 temporal.
 - **Aprende y revisa.** Recorre el modelo de amenaza cuántica, planifica una migración por fases y usa la lista sin conexión inspirada en el artículo de Girish Gupta.
 
+## Mobile Post-Quantum Security Lab
+
+PQLab Android forma parte de **Mobile Post-Quantum Security Lab**. iOS tiene su propia aplicación nativa SwiftUI y comparte este backend OpenSSL. El módulo **Intercambio entre plataformas** confirma una oferta efímera ML-KEM-768 mediante AES-256-GCM y verifica firmas ML-DSA-65 en las dos direcciones. El esquema v2 registra la plataforma y el entorno en los informes JSON y CSV. [Cliente iOS](https://github.com/navalcode/pqlab-ios/blob/main/README.es.md) · [Contratos](https://github.com/navalcode/pqlab-ios/tree/main/shared) · [Pruebas reproducibles](https://github.com/navalcode/pqlab-ios/blob/main/docs/INTEROPERABILITY.md)
+
 ## Capturas del emulador
 
 <p>

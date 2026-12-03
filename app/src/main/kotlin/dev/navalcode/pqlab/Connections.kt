@@ -133,7 +133,7 @@ fun Connections(state: LabState, model: LabModel) = LabPage {
             if (error != null) {
                 StatusText(error.label(), error = true)
             } else {
-                TlsDetails(checkNotNull(attempt.observation))
+                TlsDetails(checkNotNull(attempt.observation), model)
             }
         }
     }
@@ -143,7 +143,17 @@ fun Connections(state: LabState, model: LabModel) = LabPage {
 }
 
 @Composable
-private fun TlsDetails(result: TlsObservation) {
+private fun TlsDetails(result: TlsObservation, model: LabModel) {
+    val json =
+        rememberLauncherForActivityResult(
+            ActivityResultContracts.CreateDocument("application/json"),
+        ) {
+            it?.let { uri -> model.exportTransport(uri, result, ExportFormat.JSON) }
+        }
+    val csv =
+        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) {
+            it?.let { uri -> model.exportTransport(uri, result, ExportFormat.CSV) }
+        }
     val absent = stringResource(R.string.not_available)
     DataRow(stringResource(R.string.https_origin), result.authority)
     DataRow(stringResource(R.string.tls_version), result.version)
@@ -170,6 +180,17 @@ private fun TlsDetails(result: TlsObservation) {
         ),
     )
     result.serverImplementation?.let { DataRow(stringResource(R.string.diagnostic_source), it) }
+    if (result.connectionMs != null || result.handshakeMs != null) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = { json.launch("pqlab-tls.json") }) {
+                Text(stringResource(R.string.export_json))
+            }
+            OutlinedButton(onClick = { csv.launch("pqlab-tls.csv") }) {
+                Text(stringResource(R.string.export_csv))
+            }
+        }
+    }
+
     for ((index, cert) in result.certificates.withIndex()) {
         Text(
             stringResource(R.string.certificate_number, index + 1),

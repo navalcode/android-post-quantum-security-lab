@@ -14,8 +14,8 @@ android {
         applicationId = "dev.navalcode.pqlab"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -84,5 +84,5 @@ dependencies {
 tasks.cyclonedxDirectBom {
     includeConfigs.set(listOf("debugRuntimeClasspath"))
     componentName.set("PQLab Android demo")
-    componentVersion.set("1.0.0")
+    componentVersion.set("1.1.0")
 }

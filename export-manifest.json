@@ -13,7 +13,7 @@
   },
   {
     "path": "CHANGELOG.md",
-    "sha256": "1551209849d2e9591bcba45536bdd9e5ab1e1eaac396b115f94bead2033fdb51"
+    "sha256": "b24581d5add82182119d046cc645fdf19bcc6f7e5b212a8c3d97e344bee33124"
   },
   {
     "path": "CONTRIBUTING.md",
@@ -25,11 +25,11 @@
   },
   {
     "path": "README.es.md",
-    "sha256": "e9248c4270ec25c81e6b0facd65b7322fc843f1f61587cca74bf89a4662ff393"
+    "sha256": "85247be44fd196a938481fd294769f34e8fc14e8fb01d2f638244655d5cc9915"
   },
   {
     "path": "README.md",
-    "sha256": "713418443f35f89ff9b3fd38bef9cfc0d1e0a4374fff75a5d54460b2737aed18"
+    "sha256": "82cbd480ec74ccbb70ad507d46e4634346d4840e151fa2313ec76b68228c9c86"
   },
   {
     "path": "SECURITY.md",
@@ -41,11 +41,19 @@
   },
   {
     "path": "app/build.gradle.kts",
-    "sha256": "c55dd26e6b5b30419db2902a6fe08e9381bdcc2653cfa360fa0db8ba877af539"
+    "sha256": "65ec727416c2f79581bd0bc193afd685bccba5408f852f16c1af6dc1de84420b"
   },
   {
     "path": "app/proguard-rules.pro",
     "sha256": "c23988242d6c6cfa2ed7ed0d0a6265ef39b73a9f27062fda23e3aeafca832e82"
+  },
+  {
+    "path": "app/src/androidTest/assets/ios-signed.json",
+    "sha256": "8b39269789ca7e10978f86aa5bf9b42e19f000a85f80cf0afacf4d6359dfbd00"
+  },
+  {
+    "path": "app/src/androidTest/kotlin/dev/navalcode/pqlab/ExchangeBridgeTest.kt",
+    "sha256": "48dfb913e06564264d29839bead4da53660e3ab44f14c0f8f4a821759cf8a3a8"
   },
   {
     "path": "app/src/androidTest/kotlin/dev/navalcode/pqlab/LabInstrumentedTest.kt",
@@ -57,7 +65,7 @@
   },
   {
     "path": "app/src/main/kotlin/dev/navalcode/pqlab/Connections.kt",
-    "sha256": "5906278fd4eea5cfb572db735e059e1a67a3f5632b612766f879ccd03ebed686"
+    "sha256": "89957245efeb4e9d7a99b5af86119c0d276d3d2b2741c21ba270ea3e4d29cb72"
   },
   {
     "path": "app/src/main/kotlin/dev/navalcode/pqlab/DeviceInspector.kt",
@@ -68,20 +76,28 @@
     "sha256": "1d797c1196fa25715a30655646ef13f58d3168622c1b62d2537f37c384bc1e29"
   },
   {
+    "path": "app/src/main/kotlin/dev/navalcode/pqlab/ExchangeCodec.kt",
+    "sha256": "576613c9627925fc39c4c767af3723795f6301535bfcade13a886c57d8594c30"
+  },
+  {
+    "path": "app/src/main/kotlin/dev/navalcode/pqlab/ExchangeScreen.kt",
+    "sha256": "22d79d47ad3c60c590e45084e41c75ccbe049924569feb333331e72ca1463421"
+  },
+  {
     "path": "app/src/main/kotlin/dev/navalcode/pqlab/Experiments.kt",
     "sha256": "a45bbfc25b3bd77b117672e8467d9404d94a8e82f3b4b4d8e933d92ff18768be"
   },
   {
     "path": "app/src/main/kotlin/dev/navalcode/pqlab/LabModel.kt",
-    "sha256": "5ed84b3aa5c0a69101f5525c072528812a675f7e7aa6dda899797016ca66cb9b"
+    "sha256": "6fcff9db2e8f33721a980361207eb7d232811253aa4fa6a75006d1016964e878"
   },
   {
     "path": "app/src/main/kotlin/dev/navalcode/pqlab/MainActivity.kt",
-    "sha256": "abf6f0faeba26c8c20dd07b05209aa14610e0f94abadd38b8fde5552c9b0daee"
+    "sha256": "b222f73508e35b51b7bc380ecc50e80c7abcbb3c4de4425cd8430b8ad8d562cf"
   },
   {
     "path": "app/src/main/kotlin/dev/navalcode/pqlab/ReportExport.kt",
-    "sha256": "d9663e162fba4a5cfa0e6bf079ebee6ba3b9d7d8da9937b803c1c843f91c7b33"
+    "sha256": "347f503cc4050ee2b36cd4e567855b2e594bc02a099d06c4df04b5cda0af573e"
   },
   {
     "path": "app/src/main/kotlin/dev/navalcode/pqlab/TlsLab.kt",
@@ -93,7 +109,7 @@
   },
   {
     "path": "app/src/main/res/values-es/strings.xml",
-    "sha256": "c4184af5c2b81fde4be03a9fc48a6a543c91a40cf4db255f07e48e6eea6a82c0"
+    "sha256": "e2be9cccab9be04e53d9d55a773a154c3c944ca85fda6b77a3e94f146fd094ec"
   },
   {
     "path": "app/src/main/res/values-night/styles.xml",
@@ -101,7 +117,7 @@
   },
   {
     "path": "app/src/main/res/values/strings.xml",
-    "sha256": "05bb1f30bcdfc815be6b2d635212153de9c16c885fec83c066894786ca5d0f31"
+    "sha256": "3a2f13b28fc0afc47fc19f09140db30ac7e718b6aa8b4d4a4d98e9b9420a04af"
   },
   {
     "path": "app/src/main/res/values/styles.xml",
@@ -164,6 +180,10 @@
     "sha256": "ea09ddb11def3ea7a990f367bd3fb29ce5c12e3d58c81174b3b7d5e5f3528109"
   },
   {
+    "path": "core/src/main/kotlin/dev/navalcode/pqlab/core/Exchange.kt",
+    "sha256": "03ed45ebc566aee4a3803efc78006af29a9647de2ef0fa26490a9eef98180584"
+  },
+  {
     "path": "core/src/main/kotlin/dev/navalcode/pqlab/core/Experiment.kt",
     "sha256": "ca3d723ea7873298788c2ccc8ab80065805cc7aa75c78facac693e3ac189b1a4"
   },
@@ -174,6 +194,10 @@
   {
     "path": "core/src/test/kotlin/dev/navalcode/pqlab/core/AcvpTest.kt",
     "sha256": "f478c6cbe7a93303e75bf85459506024b78c29fc32c7e3c5a1b68c40a60db012"
+  },
+  {
+    "path": "core/src/test/kotlin/dev/navalcode/pqlab/core/ExchangeTest.kt",
+    "sha256": "73dfde133d0b72beb6998efc1104a1f9c55e648f4359f78fb3f883098ba3e7cb"
   },
   {
     "path": "core/src/test/kotlin/dev/navalcode/pqlab/core/ExperimentTest.kt",
@@ -225,7 +249,7 @@
   },
   {
     "path": "docs/RESEARCH.md",
-    "sha256": "0dece249f73ede3deb7d676cb7a514beba995341e695c496e8d7fc708779eb13"
+    "sha256": "0dc8e97f790e34047f6f94e1e17c85abdbe42bcd1904c143541b740381994b9f"
   },
   {
     "path": "docs/VERIFICATION.md",

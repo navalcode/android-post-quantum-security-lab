@@ -14,6 +14,10 @@ PQLab is an Android research lab for measuring classical and post-quantum primit
 - **Inspect the device.** Review JCA services, software-library support and the security level reported for a temporary P-256 Android Keystore key.
 - **Learn and review.** Walk through the quantum threat model, plan a staged migration, and use an offline checklist inspired by Girish Gupta’s digital security article.
 
+## Mobile Post-Quantum Security Lab
+
+PQLab Android is part of **Mobile Post-Quantum Security Lab**. The SwiftUI client shares this OpenSSL backend. **Platform exchange** confirms an ephemeral ML-KEM-768 offer with AES-256-GCM and verifies ML-DSA-65 signatures in both directions. Report schema v2 adds platform and runtime metadata to JSON and CSV. [iOS client](https://github.com/navalcode/pqlab-ios) · [Shared contracts](https://github.com/navalcode/pqlab-ios/tree/main/shared) · [Reproducible tests](https://github.com/navalcode/pqlab-ios/blob/main/docs/INTEROPERABILITY.md)
+
 ## Emulator captures
 
 <p>

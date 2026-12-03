@@ -213,4 +213,23 @@
     <string name="tls_software">TLS software BCJSSE</string>
     <string name="benchmark_compare">Comparación de mediciones</string>
     <string name="compare_conditions">Mediana por operación. Los parámetros pueden corresponder a distintos niveles de seguridad.</string>
+    <string name="exchange_title">Intercambio entre plataformas</string>
+    <string name="exchange_module">Intercambia ofertas ML-KEM y firmas ML-DSA con iOS.</string>
+    <string name="exchange_intro">Comparte archivos JSON pequeños mediante un canal bajo tu control. El laboratorio usa claves efímeras y mensajes sintéticos.</string>
+    <string name="exchange_kem">Envía una oferta pública ML-KEM-768. La otra parte encapsula y cifra la confirmación con AES-256-GCM. Importa la respuesta para verificarla.</string>
+    <string name="exchange_create_offer">Crear oferta pública</string>
+    <string name="exchange_pending">Hay una oferta activa en esta pantalla. Mantenla abierta hasta verificar la respuesta.</string>
+    <string name="exchange_clear">Limpiar intercambio</string>
+    <string name="exchange_signature">Firma un mensaje sintético con ML-DSA-65. El destinatario comprueba el mensaje y una copia alterada.</string>
+    <string name="exchange_sign">Firmar mensaje de prueba</string>
+    <string name="exchange_import">Importar archivo de intercambio</string>
+    <string name="exchange_export">Exportar archivo público</string>
+    <string name="exchange_ready">Archivo listo para exportar</string>
+    <string name="exchange_offer_ready">Oferta pública lista. Expórtala para enviarla a iOS.</string>
+    <string name="exchange_signed">Mensaje sintético firmado.</string>
+    <string name="exchange_response_ready">Confirmación cifrada lista para exportar.</string>
+    <string name="exchange_confirmed">Confirmación autenticada y descifrada. Se consumió la oferta efímera.</string>
+    <string name="exchange_verified">Firma verificada y mensaje alterado rechazado.</string>
+    <string name="exchange_rejected">Firma rechazada.</string>
+    <string name="exchange_failed">Falló el intercambio o el archivo no coincide con el contrato.</string>
 </resources>

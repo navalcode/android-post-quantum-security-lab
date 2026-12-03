@@ -262,11 +262,17 @@ class LabModel(private val app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun export(uri: Uri, report: Report, format: ExportFormat) {
+    fun export(uri: Uri, report: Report, format: ExportFormat) =
+        writeResult(uri) { serializeReport(report, Build.VERSION.SDK_INT, format) }
+
+    fun exportTransport(uri: Uri, observation: TlsObservation, format: ExportFormat) =
+        writeResult(uri) { serializeTransport(observation, format) }
+
+    private fun writeResult(uri: Uri, encode: () -> String) {
         viewModelScope.launch {
             try {
                 withContext(Dispatchers.IO) {
-                    val data = serializeReport(report, Build.VERSION.SDK_INT, format)
+                    val data = encode()
                     requireNotNull(app.contentResolver.openOutputStream(uri, "wt")).use {
                         it.write(data.encodeToByteArray())
                     }

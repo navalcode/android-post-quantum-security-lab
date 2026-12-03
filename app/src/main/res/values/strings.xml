@@ -213,4 +213,23 @@
     <string name="tls_software">BCJSSE software TLS</string>
     <string name="benchmark_compare">Benchmark comparison</string>
     <string name="compare_conditions">Median per operation. Parameter sets can target different security levels.</string>
+    <string name="exchange_title">Platform exchange</string>
+    <string name="exchange_module">Exchange ML-KEM offers and ML-DSA signatures with iOS.</string>
+    <string name="exchange_intro">Share small JSON files via a channel you control. The lab uses ephemeral keys and synthetic messages.</string>
+    <string name="exchange_kem">Send a public ML-KEM-768 offer. The peer encapsulates and seals an AES-256-GCM confirmation. Import the response to verify it.</string>
+    <string name="exchange_create_offer">Create a public offer</string>
+    <string name="exchange_pending">One offer is active in this screen. Keep it open until the response is verified.</string>
+    <string name="exchange_clear">Clear exchange</string>
+    <string name="exchange_signature">Sign a synthetic message with ML-DSA-65. The recipient checks the message and an altered copy.</string>
+    <string name="exchange_sign">Sign a test message</string>
+    <string name="exchange_import">Import exchange file</string>
+    <string name="exchange_export">Export public file</string>
+    <string name="exchange_ready">File ready to export</string>
+    <string name="exchange_offer_ready">Public offer ready. Export it to send to iOS.</string>
+    <string name="exchange_signed">Synthetic message signed.</string>
+    <string name="exchange_response_ready">Encrypted confirmation ready to export.</string>
+    <string name="exchange_confirmed">Authenticated confirmation decrypted. The ephemeral offer was consumed.</string>
+    <string name="exchange_verified">Signature verified and altered message rejected.</string>
+    <string name="exchange_rejected">Signature rejected.</string>
+    <string name="exchange_failed">The exchange failed or the file did not match the contract.</string>
 </resources>

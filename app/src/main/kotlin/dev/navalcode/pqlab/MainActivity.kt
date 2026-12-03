@@ -152,6 +152,10 @@ private enum class Destination(@param:StringRes val label: Int) {
     TLS(R.string.nav_tls),
     LEARN(R.string.nav_learn),
     DEVICE(R.string.device_title),
+    EXCHANGE(R.string.exchange_title);
+
+    val inNavigationBar: Boolean
+        get() = this != DEVICE && this != EXCHANGE
 }
 
 @Composable
@@ -180,7 +184,7 @@ private fun LabApp(model: LabModel) {
 
     fun select(destination: Destination) {
         nav.navigate(destination.name) {
-            if (destination != Destination.DEVICE) {
+            if (destination.inNavigationBar) {
                 popUpTo(nav.graph.findStartDestination().id) { saveState = true }
                 restoreState = true
             }
@@ -194,13 +198,17 @@ private fun LabApp(model: LabModel) {
         bottomBar = {
             NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
                 Destination.entries
-                    .filter { it != Destination.DEVICE }
+                    .filter { it.inNavigationBar }
                     .forEach { destination ->
                         NavigationBarItem(
                             selected =
                                 destination.name == route ||
                                     (destination == Destination.OVERVIEW &&
-                                        route == Destination.DEVICE.name),
+                                        route in
+                                            setOf(
+                                                Destination.DEVICE.name,
+                                                Destination.EXCHANGE.name,
+                                            )),
                             onClick = { select(destination) },
                             icon = { NavigationMark(destination) },
                             label = { Text(stringResource(destination.label)) },
@@ -217,11 +225,15 @@ private fun LabApp(model: LabModel) {
                     experiments = { select(Destination.EXPERIMENTS) },
                     tls = { select(Destination.TLS) },
                     device = { select(Destination.DEVICE) },
+                    exchange = { select(Destination.EXCHANGE) },
                 )
             }
             composable(Destination.EXPERIMENTS.name) { Experiments(state, model) }
             composable(Destination.TLS.name) { Connections(state, model) }
             composable(Destination.LEARN.name) { Education(model) }
+            composable(Destination.EXCHANGE.name) {
+                ExchangeScreen(viewModel()) { nav.popBackStack() }
+            }
             composable(Destination.DEVICE.name) {
                 DeviceScreen(state, model) { nav.popBackStack() }
             }
@@ -277,7 +289,8 @@ private fun NavigationMark(destination: Destination) {
                 line(.35f, .36f, .65f, .36f)
                 line(.35f, .55f, .65f, .55f)
             }
-            Destination.DEVICE -> Unit
+            Destination.DEVICE,
+            Destination.EXCHANGE -> Unit
         }
     }
 }
@@ -357,6 +370,7 @@ private fun Overview(
     experiments: () -> Unit,
     tls: () -> Unit,
     device: () -> Unit,
+    exchange: () -> Unit,
 ) = LabPage {
     Row(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -449,6 +463,7 @@ private fun Overview(
     Section(R.string.open_module)
     ModuleCard(R.string.pq_module, R.string.pq_module_body, Family.POST_QUANTUM, experiments)
     ModuleCard(R.string.tls_module, R.string.tls_module_body, null, tls)
+    ModuleCard(R.string.exchange_title, R.string.exchange_module, Family.POST_QUANTUM, exchange)
     ModuleCard(R.string.device_title, R.string.device_intro, Family.CLASSICAL, device)
     val latest = state.reports.values.lastOrNull()
     if (latest != null) {
