@@ -1,5 +1,6 @@
 package dev.navalcode.pqlab
 
+import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -32,7 +33,12 @@ fun Connections(state: LabState, model: LabModel) = LabPage {
     var origin by rememberSaveable { mutableStateOf("https://example.com") }
     var host by rememberSaveable { mutableStateOf(LabHost.EMULATOR) }
     var pqLeaf by rememberSaveable { mutableStateOf(false) }
-    var provider by rememberSaveable { mutableStateOf(LabTlsProvider.PLATFORM) }
+    var provider by rememberSaveable {
+        mutableStateOf(
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) LabTlsProvider.PLATFORM
+            else LabTlsProvider.BCJSSE,
+        )
+    }
     val chooseAuthority =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             if (uri != null) model.importAuthority(uri)

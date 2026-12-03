@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "algorithm": "ML-KEM-768",
+  "provider": "Bouncy Castle",
+  "androidApi": 37,
+  "datasetBytes": 38,
+  "warmups": 3,
+  "samples": 20,
+  "checks": [
+    "SECRETS_MATCH",
+    "IMPLICIT_REJECTION"
+  ],
+  "timings": [
+    {
+      "phase": "KEY_GENERATION",
+      "medianNs": 2152396,
+      "p95Ns": 4124833,
+      "minNs": 663250,
+      "maxNs": 4513542
+    },
+    {
+      "phase": "ENCAPSULATION",
+      "medianNs": 1868875,
+      "p95Ns": 3451041,
+      "minNs": 581875,
+      "maxNs": 4392250
+    },
+    {
+      "phase": "DECAPSULATION",
+      "medianNs": 2518292,
+      "p95Ns": 5028791,
+      "minNs": 860209,
+      "maxNs": 5663667
+    }
+  ],
+  "sizes": [
+    {
+      "item": "PUBLIC_KEY",
+      "bytes": 1184,
+      "encoding": "RAW"
+    },
+    {
+      "item": "PRIVATE_KEY",
+      "bytes": 2400,
+      "encoding": "FIPS_EXPANDED"
+    },
+    {
+      "item": "CIPHERTEXT",
+      "bytes": 1088,
+      "encoding": "RAW"
+    },
+    {
+      "item": "SHARED_SECRET",
+      "bytes": 32,
+      "encoding": "RAW"
+    }
+  ]
+}

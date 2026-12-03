@@ -14,6 +14,17 @@ PQLab is an Android research lab for measuring classical and post-quantum primit
 - **Inspect the device.** Review JCA services, software-library support and the security level reported for a temporary P-256 Android Keystore key.
 - **Learn and review.** Walk through the quantum threat model, plan a staged migration, and use an offline checklist inspired by Girish Gupta’s digital security article.
 
+## Emulator captures
+
+<p>
+<a href="assets/overview-en.png"><img width="195" alt="PQLab overview" src="assets/overview-en.png"></a>
+<a href="assets/mlkem-en.png"><img width="195" alt="Verified ML-KEM result" src="assets/mlkem-en.png"></a>
+<a href="assets/hybrid-en.png"><img width="195" alt="Authenticated hybrid TLS group" src="assets/hybrid-en.png"></a>
+<a href="assets/checklist-es.png"><img width="195" alt="Digital security checklist in Spanish" src="assets/checklist-es.png"></a>
+</p>
+
+[Watch the emulator walkthrough](assets/walkthrough.mp4).
+
 ## Run
 
 Open the repository root in an Android Studio version compatible with **AGP 9.3**. Install Android SDK Platform 37.1, Build-Tools 36.0.0, and JDK 17. The app declares API 26 as the minimum and targets API 36.

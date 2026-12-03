@@ -108,12 +108,11 @@ class TlsLab {
         provider: LabTlsProvider = LabTlsProvider.PLATFORM,
     ): TlsObservation {
         check(BuildConfig.DEBUG)
-        val store = authority?.let {
+        val store =
             KeyStore.getInstance(KeyStore.getDefaultType()).apply {
                 load(null)
-                setCertificateEntry("pqlab-local", it)
+                if (authority != null) setCertificateEntry("pqlab-local", authority)
             }
-        }
         val implementation =
             when (provider) {
                 LabTlsProvider.PLATFORM -> null

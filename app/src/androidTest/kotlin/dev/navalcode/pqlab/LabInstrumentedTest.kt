@@ -1,5 +1,6 @@
 package dev.navalcode.pqlab
 
+import android.os.Build
 import android.util.Base64
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -116,26 +117,30 @@ class LocalTransportTest {
         val tls = TlsLab()
         val ca = tls.parseAuthority(Base64.decode(checkNotNull(encoded), Base64.DEFAULT))
         val host = LabHost.valueOf(arguments.getString("pqlabHost") ?: "EMULATOR")
-        val classical = tls.inspectLocal(host, LabEndpoint.CLASSICAL, ca)
+        val androidTls13 = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+        val provider = if (androidTls13) LabTlsProvider.PLATFORM else LabTlsProvider.BCJSSE
+        val classical = tls.inspectLocal(host, LabEndpoint.CLASSICAL, ca, provider)
         assertEquals("TLSv1.3", classical.version)
         assertEquals("X25519", classical.serverGroup)
         assertTrue(classical.certificates.isNotEmpty())
         val hybrid =
-            try {
-                tls.inspectLocal(host, LabEndpoint.HYBRID, ca)
-            } catch (failure: TlsLabException) {
-                if (arguments.getString("requireHybrid") == "true") throw failure
-                assertEquals(TlsError.HANDSHAKE, failure.reason)
-                android.util.Log.i("PQLabTest", "HYBRID=HANDSHAKE_FAILED")
-                null
-            }
+            if (!androidTls13) null
+            else
+                try {
+                    tls.inspectLocal(host, LabEndpoint.HYBRID, ca)
+                } catch (failure: TlsLabException) {
+                    if (arguments.getString("requireHybrid") == "true") throw failure
+                    assertEquals(TlsError.HANDSHAKE, failure.reason)
+                    android.util.Log.i("PQLabTest", "HYBRID=HANDSHAKE_FAILED")
+                    null
+                }
         if (hybrid != null) {
             assertEquals("X25519MLKEM768", hybrid.serverGroup)
             android.util.Log.i("PQLabTest", "HYBRID=${hybrid.serverGroup}")
         }
         val unknownAuthority =
             try {
-                tls.inspectLocal(host, LabEndpoint.CLASSICAL, null)
+                tls.inspectLocal(host, LabEndpoint.CLASSICAL, null, provider)
                 null
             } catch (failure: TlsLabException) {
                 failure.reason
