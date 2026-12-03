@@ -5,7 +5,7 @@
   },
   {
     "path": ".github/workflows/verify.yml",
-    "sha256": "21605113a1f8c553e344068ff6490a22a2ae42764073655bf5298da10ac9f349"
+    "sha256": "082eb1bc9cf5afce015f55b57f947e1b2c96867cd9a86b9ae571d9330922eed4"
   },
   {
     "path": ".gitignore",
