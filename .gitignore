@@ -1,0 +1,12 @@
+.gradle/
+.kotlin/
+.idea/
+**/build/
+local.properties
+server/pki/
+*.iml
+*.keystore
+*.jks
+
+server/pqlab-ca.pem
+__pycache__/
