@@ -1,0 +1,165 @@
+name: Verify and package
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: gradle/actions/wrapper-validation@0723195856401067f7a2779048b490ace7a47d7c # v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5
+      - name: SDK
+        run: sdkmanager "platforms;android-37.1" "build-tools;36.0.0"
+      - name: Format and bilingual resources
+        run: |
+          python3 scripts/format_kotlin.py --check
+          python3 scripts/check_resources.py
+      - name: Scan tracked history for secrets
+        run: |
+          curl --fail --silent --show-error --location \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.0/gitleaks_8.30.0_linux_x64.tar.gz \
+            --output "$RUNNER_TEMP/pqlab-gitleaks.tar.gz"
+          echo "79a3ab579b53f71efd634f3aaf7e04a0fa0cf206b7ed434638d1547a2470a66e  $RUNNER_TEMP/pqlab-gitleaks.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/pqlab-gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner
+      - name: Tests, lint, builds and runtime SBOM
+        run: |
+          ./gradlew --dependency-verification=strict :core:test :app:testDebugUnitTest :app:lintDebug \
+            :app:assembleDebug :app:bundleRelease :app:assembleDebugAndroidTest :app:cyclonedxDirectBom
+      - name: Verify the demo signature and package artifacts
+        run: |
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose app/build/outputs/apk/debug/app-debug.apk
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/pqlab-demo.apk
+          cp app/build/reports/cyclonedx-direct/bom.json dist/sbom.cdx.json
+          (cd dist && sha256sum pqlab-demo.apk sbom.cdx.json > SHA256SUMS)
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: demo-package
+          path: dist/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: android-reports
+          path: |
+            core/build/test-results/test/
+            app/build/test-results/testDebugUnitTest/
+            app/build/reports/lint-results-debug.xml
+
+  server:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build and verify local TLS lab
+        env:
+          PQLAB_PQ_CERT: "1"
+        run: |
+          docker compose up --build --detach
+          for attempt in {1..15}; do
+            if docker compose logs tls-lab | grep -q 'port=8445 configured_group='; then break; fi
+            sleep 1
+          done
+          python3 ../scripts/check_tls.py --docker --ca /run/pqlab/ca.pem --pq-cert
+      - name: Show negotiated groups
+        if: always()
+        run: docker compose logs --no-color tls-lab
+      - name: Stop local TLS lab
+        if: always()
+        run: docker compose down
+
+  emulator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [26, 36]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5
+      - name: SDK and KVM
+        run: |
+          sdkmanager "platforms;android-37.1" "build-tools;36.0.0"
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Start authenticated TLS fixture
+        working-directory: server
+        run: |
+          docker compose up --build --detach
+          for attempt in {1..15}; do
+            if docker compose logs tls-lab | grep -q 'port=8444 configured_group='; then break; fi
+            sleep 1
+          done
+          docker compose exec -T tls-lab cat /run/pqlab/ca.pem > "$RUNNER_TEMP/pqlab-ca.pem"
+      - uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          script: bash scripts/check_android.sh "$RUNNER_TEMP/pqlab-ca.pem"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: emulator-api-${{ matrix.api }}
+          path: app/build/reports/pqlab-instrumentation.txt
+      - name: Stop TLS fixture
+        if: always()
+        working-directory: server
+        run: docker compose down
+
+  release:
+    if: github.ref_type == 'tag' && startsWith(github.ref_name, 'v')
+    needs: [build, server, emulator]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: demo-package
+          path: dist
+      - name: Publish demo release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          (cd dist && sha256sum --check SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "PQLab $GITHUB_REF_NAME" --generate-notes \
+            dist/pqlab-demo.apk dist/SHA256SUMS dist/sbom.cdx.json

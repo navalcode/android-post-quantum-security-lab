@@ -1,0 +1,15 @@
+services:
+  tls-lab:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:8443:8443"
+      - "127.0.0.1:8444:8444"
+      - "127.0.0.1:8445:8445"
+    environment:
+      PQLAB_PQ_CERT: "${PQLAB_PQ_CERT:-0}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - "/run/pqlab:rw,noexec,nosuid,nodev,size=1m,mode=0700,uid=65534,gid=65534"
