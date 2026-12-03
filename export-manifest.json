@@ -1,0 +1,302 @@
+[
+  {
+    "path": ".github/dependabot.yml",
+    "sha256": "4e075e61cec3bf9d02a0378857a64b0052f76e03366e3d64a95f6c2db4a3cd93"
+  },
+  {
+    "path": ".github/workflows/verify.yml",
+    "sha256": "21605113a1f8c553e344068ff6490a22a2ae42764073655bf5298da10ac9f349"
+  },
+  {
+    "path": ".gitignore",
+    "sha256": "2be2b3a94107382ce35abcbec39b30c64b2f380dab29913e86b882731b09c37a"
+  },
+  {
+    "path": "CHANGELOG.md",
+    "sha256": "1551209849d2e9591bcba45536bdd9e5ab1e1eaac396b115f94bead2033fdb51"
+  },
+  {
+    "path": "CONTRIBUTING.md",
+    "sha256": "34e3eae6b2274dc224b12722a3a3e638473fef3822ea3228575bdbf51733cbe3"
+  },
+  {
+    "path": "LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "path": "README.es.md",
+    "sha256": "0dd3259ed271608d1dd60ee660a4a4fc7b8f889b17f025b760d0f08e8e2fa004"
+  },
+  {
+    "path": "README.md",
+    "sha256": "b085fd371baf5aa5ad2e5cda0fe36046102648d8bfbeae320c87c3c6ab933027"
+  },
+  {
+    "path": "SECURITY.md",
+    "sha256": "16898f988d81e147ef86265b32ec3c4bb362c52fcbe68b59c13a2f53b7433402"
+  },
+  {
+    "path": "THIRD_PARTY.md",
+    "sha256": "2700a09a313a7e0bb87768399866e6177a6a27a8ba68040a0759b246cd61ec1a"
+  },
+  {
+    "path": "app/build.gradle.kts",
+    "sha256": "c55dd26e6b5b30419db2902a6fe08e9381bdcc2653cfa360fa0db8ba877af539"
+  },
+  {
+    "path": "app/proguard-rules.pro",
+    "sha256": "c23988242d6c6cfa2ed7ed0d0a6265ef39b73a9f27062fda23e3aeafca832e82"
+  },
+  {
+    "path": "app/src/androidTest/kotlin/dev/navalcode/pqlab/LabInstrumentedTest.kt",
+    "sha256": "599d034eabc3f01a2d11c21a66752c5ccb772bc471ec175065e4387cdf0f60a2"
+  },
+  {
+    "path": "app/src/main/AndroidManifest.xml",
+    "sha256": "cbe615b9605c16f682071bba830ee2543e712e1b08965e4f81b07ae8da0df8d5"
+  },
+  {
+    "path": "app/src/main/kotlin/dev/navalcode/pqlab/Connections.kt",
+    "sha256": "643196b3af64d45beb88ebe090a82460006b4d37b3b3e99cf2a9ad6ffdf34525"
+  },
+  {
+    "path": "app/src/main/kotlin/dev/navalcode/pqlab/DeviceInspector.kt",
+    "sha256": "7eed288c2d931d1eec9a04dd29716ef8794dac418aa28f7a1f7c78332d5376e1"
+  },
+  {
+    "path": "app/src/main/kotlin/dev/navalcode/pqlab/Education.kt",
+    "sha256": "1d797c1196fa25715a30655646ef13f58d3168622c1b62d2537f37c384bc1e29"
+  },
+  {
+    "path": "app/src/main/kotlin/dev/navalcode/pqlab/Experiments.kt",
+    "sha256": "a45bbfc25b3bd77b117672e8467d9404d94a8e82f3b4b4d8e933d92ff18768be"
+  },
+  {
+    "path": "app/src/main/kotlin/dev/navalcode/pqlab/LabModel.kt",
+    "sha256": "5ed84b3aa5c0a69101f5525c072528812a675f7e7aa6dda899797016ca66cb9b"
+  },
+  {
+    "path": "app/src/main/kotlin/dev/navalcode/pqlab/MainActivity.kt",
+    "sha256": "abf6f0faeba26c8c20dd07b05209aa14610e0f94abadd38b8fde5552c9b0daee"
+  },
+  {
+    "path": "app/src/main/kotlin/dev/navalcode/pqlab/ReportExport.kt",
+    "sha256": "d9663e162fba4a5cfa0e6bf079ebee6ba3b9d7d8da9937b803c1c843f91c7b33"
+  },
+  {
+    "path": "app/src/main/kotlin/dev/navalcode/pqlab/TlsLab.kt",
+    "sha256": "4e162ed558f44c5fd04ab9e721f7d79326cfae2d20085a5afcca32d98b2dd2d5"
+  },
+  {
+    "path": "app/src/main/res/drawable/pqlab_mark.xml",
+    "sha256": "e88e5eb6353237064c223f0826ab39e3b24419b03dd81b4b5c9723f7cb1b33dc"
+  },
+  {
+    "path": "app/src/main/res/values-es/strings.xml",
+    "sha256": "c4184af5c2b81fde4be03a9fc48a6a543c91a40cf4db255f07e48e6eea6a82c0"
+  },
+  {
+    "path": "app/src/main/res/values-night/styles.xml",
+    "sha256": "8b2ca8c48678a9ef68474d734583d8c31acacc7d415da345f048d30880010f27"
+  },
+  {
+    "path": "app/src/main/res/values/strings.xml",
+    "sha256": "05bb1f30bcdfc815be6b2d635212153de9c16c885fec83c066894786ca5d0f31"
+  },
+  {
+    "path": "app/src/main/res/values/styles.xml",
+    "sha256": "1241dc8e8fb907309c002ab519389899e2ff5bada0a79b3c79471c812345d966"
+  },
+  {
+    "path": "app/src/main/res/xml/extraction_rules.xml",
+    "sha256": "b2d0abc36987d6780af24d6804ae8dc108d797441a5a21e05874d1f81641a736"
+  },
+  {
+    "path": "app/src/main/res/xml/locales_config.xml",
+    "sha256": "f44fc5ffeba51cd4df25284179bff3dbbc4f14164289413505a1a126c374d272"
+  },
+  {
+    "path": "app/src/test/kotlin/dev/navalcode/pqlab/TlsOriginTest.kt",
+    "sha256": "f1cd468f3e61da4085457989030f38130b2a1eded999c3adf4e79f72bc549631"
+  },
+  {
+    "path": "assets/cover.png",
+    "sha256": "67557769e1198acde8d0fc1edc6e4f5db43105aab6b8ddcfbacb93c3a0566950"
+  },
+  {
+    "path": "assets/cover.svg",
+    "sha256": "011a7cdd5afbfe7971c0af01efa17e7b4a048b668c2f0d1232f7d03edadb435c"
+  },
+  {
+    "path": "assets/mark.svg",
+    "sha256": "b2bd9adf323f786080059dd77faa2cce5fa672a70f111f171a2c838d3567cb4d"
+  },
+  {
+    "path": "build.gradle.kts",
+    "sha256": "0cd87da24dc9c84dbe703188bd29e9760ed2f84c85fba52bb848ecfdab43b77b"
+  },
+  {
+    "path": "core/build.gradle.kts",
+    "sha256": "a92e193efa660779ba26a059ac82a18492f20cdb3f1d2b231d6d72538d173ffc"
+  },
+  {
+    "path": "core/src/main/kotlin/dev/navalcode/pqlab/core/Classical.kt",
+    "sha256": "ea09ddb11def3ea7a990f367bd3fb29ce5c12e3d58c81174b3b7d5e5f3528109"
+  },
+  {
+    "path": "core/src/main/kotlin/dev/navalcode/pqlab/core/Experiment.kt",
+    "sha256": "ca3d723ea7873298788c2ccc8ab80065805cc7aa75c78facac693e3ac189b1a4"
+  },
+  {
+    "path": "core/src/main/kotlin/dev/navalcode/pqlab/core/PostQuantum.kt",
+    "sha256": "488bc791ab249bc8db6055ae026b7292af55c8ebb3cf5b36a2ec9f8efcb4b6df"
+  },
+  {
+    "path": "core/src/test/kotlin/dev/navalcode/pqlab/core/AcvpTest.kt",
+    "sha256": "f478c6cbe7a93303e75bf85459506024b78c29fc32c7e3c5a1b68c40a60db012"
+  },
+  {
+    "path": "core/src/test/kotlin/dev/navalcode/pqlab/core/ExperimentTest.kt",
+    "sha256": "d6a93ca43b64fb2b8fd32f23c9e260286b205e7b726157d5089f74297bce4aad"
+  },
+  {
+    "path": "core/src/test/resources/acvp/mldsa65-invalid.properties",
+    "sha256": "07a51132ad372af3c6502c80c86a684b13210fc65414c76d424604956d664023"
+  },
+  {
+    "path": "core/src/test/resources/acvp/mldsa65-valid.properties",
+    "sha256": "9fb10fb96c52416478da56679d01a9b98887f214e686e5960f433da02c0b6916"
+  },
+  {
+    "path": "core/src/test/resources/acvp/mlkem768-decap.properties",
+    "sha256": "3899785a71789cf47cc46b5d3238c349e6a86e063c8f7032dfe2023042eecfcd"
+  },
+  {
+    "path": "core/src/test/resources/acvp/mlkem768-encap.properties",
+    "sha256": "327ff2e0645e27d9aa606ca999b10ce4ba21249dae01acba5b85a2aa4be1bc80"
+  },
+  {
+    "path": "core/src/test/resources/acvp/slhdsa128f-invalid.properties",
+    "sha256": "39fdd8b6ece496e52641083fd1e1ea549e64642688a7c740f0178199cb69540f"
+  },
+  {
+    "path": "core/src/test/resources/acvp/slhdsa128f-valid.properties",
+    "sha256": "3c49b277caf010188895aaee67a4d4d8ffe8a8657a96eb5d5d9ebcaa45f0570e"
+  },
+  {
+    "path": "docs/ARCHITECTURE.md",
+    "sha256": "b2f7a1a3bfe4a248a32b5a8b613fe4cf2a3af92ffd129b3ac3166430c481110a"
+  },
+  {
+    "path": "docs/BENCHMARKS.md",
+    "sha256": "13f7fced23bf342f7f60ce5db270b22be18c498e344e28a525da72e6d0129653"
+  },
+  {
+    "path": "docs/DIGITAL-SECURITY.es.md",
+    "sha256": "5fee5b6c41958b923db210c82eacad6a36121a2f1c674880f8aa6e0b3cbb065c"
+  },
+  {
+    "path": "docs/DIGITAL-SECURITY.md",
+    "sha256": "52b19b6b2fc794960daebec0c5ee5af3977524c737edf31751dfef72489f3db7"
+  },
+  {
+    "path": "docs/MIGRATION.md",
+    "sha256": "05a62608532f08b682e4f4e69d961a7796aa04656246c09683651172c658c712"
+  },
+  {
+    "path": "docs/RESEARCH.md",
+    "sha256": "0dece249f73ede3deb7d676cb7a514beba995341e695c496e8d7fc708779eb13"
+  },
+  {
+    "path": "docs/VERIFICATION.md",
+    "sha256": "e6741f5fdcee02161287caeb524e00fa9e22d84627f18e0cadca37170bed45f2"
+  },
+  {
+    "path": "docs/licenses/BouncyCastle-MIT.md",
+    "sha256": "0e01f1549c9022f406392ac2947d32223b7c2e977d21ea2f8c182fdeb4dae5fd"
+  },
+  {
+    "path": "docs/licenses/NIST-ACVP.txt",
+    "sha256": "5cf49b45a3eb4bee05d9491dbd05af1ceae4adf5f0ca59890e633469cb1f8156"
+  },
+  {
+    "path": "gradle.properties",
+    "sha256": "1b0d06c4540bd61cab45f373e963c74fa139d08167d7786012d2496666a0b258"
+  },
+  {
+    "path": "gradle/libs.versions.toml",
+    "sha256": "94a30f82bae89e34fc48fff762e4d5a3e2cea0dd0553d0cddda1948ff417abc0"
+  },
+  {
+    "path": "gradle/licenses/gradle-LICENSE.txt",
+    "sha256": "9536d88ea948603d18e232a13f5958d67807cd80828036b082bff171d2cf0703"
+  },
+  {
+    "path": "gradle/licenses/gradle-NOTICE.txt",
+    "sha256": "c2de5fd9adc7ccc4e1382a0e1f38ec6e14f8ca6e28d3c20289fe80353b019aa1"
+  },
+  {
+    "path": "gradle/verification-metadata.xml",
+    "sha256": "e056670104cc8f0f41250e29fe2210d25da30b04ef66e62a2049e7ae8046cc74"
+  },
+  {
+    "path": "gradle/wrapper/gradle-wrapper.jar",
+    "sha256": "ad16bca46cb71bb5887c546860d93992aeee35c1fdaf4a242b0a612375d937e0"
+  },
+  {
+    "path": "gradle/wrapper/gradle-wrapper.properties",
+    "sha256": "42c46b7d91a746f0670dc7b117d018f3e0d67d6d8464773b0fc7f3acad842eef"
+  },
+  {
+    "path": "gradlew",
+    "sha256": "b187b4c52e749f5760afdd6fadc31b2a98ad35fb249bf0dff03b72650f320409"
+  },
+  {
+    "path": "gradlew.bat",
+    "sha256": "1d297e00bd21de3ace22b4d7f2de1f9dfa858883d66bbf7c1ccbecccec8f4f3b"
+  },
+  {
+    "path": "scripts/check_android.sh",
+    "sha256": "59e2764b12e467c2bf60404f3ec6b25a485e00b53af6e1ce2ffb3825cb0e9225"
+  },
+  {
+    "path": "scripts/check_resources.py",
+    "sha256": "270f1dec2c1e248c0d05969a947b8c3d438aca3d00a3ef62f57a0bc4ef607e2a"
+  },
+  {
+    "path": "scripts/check_tls.py",
+    "sha256": "4609a34fdf7cfe8d48380da88bb9e459113e9262406118b18fd74961ad5a1c2f"
+  },
+  {
+    "path": "scripts/format_kotlin.py",
+    "sha256": "7f198a9103c7676b19f09c7031f5aa24cc0222819f83fb9dcc30e01af8924915"
+  },
+  {
+    "path": "server/.dockerignore",
+    "sha256": "123e1338fd63da2a5264716a756dd779714859f31ce3d0c5c9c2bdf6b4e53c2b"
+  },
+  {
+    "path": "server/Dockerfile",
+    "sha256": "96f59515dbdcbdf269cd5fde2742b8f457118ebbd6658b13055dc3966f96a5d1"
+  },
+  {
+    "path": "server/compose.yaml",
+    "sha256": "7fc0aac1f876ca473e0438f0522fda6eea85bcfdeced436c8dc9a95e25d263e5"
+  },
+  {
+    "path": "server/diagnostics.c",
+    "sha256": "a5ba1a8efddfd437dc33f10db999fbc7248ebb722c31a36e230ad828e4522fe5"
+  },
+  {
+    "path": "server/make-pki.sh",
+    "sha256": "70418d738978f5af80f859054c181943419f1e57e613fea7cfe74a74d47f8cc3"
+  },
+  {
+    "path": "server/run-lab.sh",
+    "sha256": "aef6aa9d0be7ee102606c240afe0ab136f664a7744c42596e4a6c1cfa1c16ed1"
+  },
+  {
+    "path": "settings.gradle.kts",
+    "sha256": "60ed423d609f35b2cd444d2ca13f8e49f6886bc2c42ad25f42cd493eeec85200"
+  }
+]
