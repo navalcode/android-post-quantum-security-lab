@@ -191,7 +191,12 @@ class TlsLab {
         enqueue(
             object : Callback {
                 override fun onFailure(call: Call, e: IOException) {
-                    val reason = if (e is SSLException) TlsError.HANDSHAKE else TlsError.NETWORK
+                    val reason =
+                        if (e is SSLException || timings.handshakeInProgress) {
+                            TlsError.HANDSHAKE
+                        } else {
+                            TlsError.NETWORK
+                        }
                     continuation.resumeWithException(TlsLabException(reason))
                 }
 
@@ -290,6 +295,9 @@ private class ConnectionTiming : EventListener() {
 
     var handshakeMs: Long? = null
         private set
+
+    val handshakeInProgress: Boolean
+        get() = handshakeStart != null && handshakeMs == null
 
     override fun connectStart(
         call: Call,

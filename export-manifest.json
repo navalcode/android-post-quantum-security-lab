@@ -49,7 +49,7 @@
   },
   {
     "path": "app/src/androidTest/kotlin/dev/navalcode/pqlab/LabInstrumentedTest.kt",
-    "sha256": "abf5d3606429df68c7d93dd87e609c4f567d73f044eeb6d9a52840d13b486407"
+    "sha256": "69767d92a9575763005857fae502a1fd5db349731d38b3ad55fd0e7c56e50900"
   },
   {
     "path": "app/src/main/AndroidManifest.xml",
@@ -85,7 +85,7 @@
   },
   {
     "path": "app/src/main/kotlin/dev/navalcode/pqlab/TlsLab.kt",
-    "sha256": "cb7337729bb7c17aa8e532e30adb6cd2d8913c8a28909eaabbf659d132aa03b4"
+    "sha256": "ae86c909ce078111259c0f4c3b556a25021486fad78737335e075776be079c16"
   },
   {
     "path": "app/src/main/res/drawable/pqlab_mark.xml",

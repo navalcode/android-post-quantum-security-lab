@@ -138,6 +138,10 @@ class LocalTransportTest {
             assertEquals("X25519MLKEM768", hybrid.serverGroup)
             android.util.Log.i("PQLabTest", "HYBRID=${hybrid.serverGroup}")
         }
+        val software = tls.inspectLocal(host, LabEndpoint.HYBRID, ca, LabTlsProvider.BCJSSE)
+        assertEquals("X25519MLKEM768", software.serverGroup)
+        assertEquals("BCJSSE", software.provider)
+        android.util.Log.i("PQLabTest", "HYBRID_BCJSSE=${software.serverGroup}")
         val unknownAuthority =
             try {
                 tls.inspectLocal(host, LabEndpoint.CLASSICAL, null, provider)
@@ -146,10 +150,6 @@ class LocalTransportTest {
                 failure.reason
             }
         assertEquals(TlsError.HANDSHAKE, unknownAuthority)
-        val software = tls.inspectLocal(host, LabEndpoint.HYBRID, ca, LabTlsProvider.BCJSSE)
-        assertEquals("X25519MLKEM768", software.serverGroup)
-        assertEquals("BCJSSE", software.provider)
-        android.util.Log.i("PQLabTest", "HYBRID_BCJSSE=${software.serverGroup}")
         if (arguments.getString("pqlabPqCert") == "true") {
             try {
                 val pqLeaf = tls.inspectLocal(host, LabEndpoint.PQ_LEAF, ca, LabTlsProvider.BCJSSE)
