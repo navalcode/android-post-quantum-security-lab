@@ -1,10 +1,10 @@
-FROM alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2 AS build
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS build
 RUN apk add --no-cache build-base openssl-dev
 WORKDIR /src
 COPY diagnostics.c .
 RUN cc -std=c17 -O2 -Wall -Wextra -Werror -o /diagnostics diagnostics.c -lssl -lcrypto
 
-FROM alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 RUN apk add --no-cache openssl
 COPY --from=build /diagnostics /usr/local/bin/diagnostics
 COPY make-pki.sh run-lab.sh /usr/local/bin/
